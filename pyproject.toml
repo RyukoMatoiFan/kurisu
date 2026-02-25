@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kurisu"
+version = "0.1.0"
+description = "Video dataset toolkit – triage, scene detection, normalization, validation, and more"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.0",
+    "Pillow",
+]
+
+[project.optional-dependencies]
+clip = ["torch", "transformers"]
+extract = ["opencv-python"]
+scene = ["scenedetect[opencv]"]
+whisper = ["openai-whisper"]
+all = [
+    "torch",
+    "transformers",
+    "scenedetect[opencv]",
+    "openai-whisper",
+    "opencv-python",
+]
+
+[project.scripts]
+kurisu = "kurisu.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["kurisu*"]
